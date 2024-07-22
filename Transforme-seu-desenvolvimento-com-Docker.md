@@ -44,8 +44,6 @@ CONTAINER ID   IMAGE      COMMAND                  CREATED          STATUS      
 docker container exec -it f5977f96b16a /bin/bash
 ```
 
-https://excalidraw.com/
-https://dbeaver.io/
 
 ```
 docker container stop 90a0e06f8414 
@@ -58,17 +56,25 @@ docker container rm -f 90a0e06f8414
 ## Imagem
 
 https://github.com/KubeDev/conversao-temperatura
+
 fork
+
 https://github.com/marcelobarbieri/conversao-temperatura
 
+```
 git clone https://github.com/marcelobarbieri/conversao-temperatura.git
+```
 
-Node.js
-> node --version
+Node.js (https://nodejs.org/en)
+
+```
+node --version
 20.15.1
+```
 
-> cd /src
-> npm install
+```
+cd /src
+npm install
 added 153 packages, and audited 154 packages in 2s
 
 27 packages are looking for funding
@@ -85,10 +91,12 @@ npm notice New minor version of npm available! 10.7.0 -> 10.8.2
 npm notice Changelog: https://github.com/npm/cli/releases/tag/v10.8.2
 npm notice To update run: npm install -g npm@10.8.2
 npm notice
+```
 
-
-> node server.js
+```
+node server.js
 Servidor rodando na porta 8080
+```
 
 http://localhost:8080/
 
@@ -103,6 +111,9 @@ COPY . .			[CACHED]
 CMD ["node","server.js"]
 EXPOSE 8080
 ```
+
+|COMANDOS|Descrição|
+|:---|:---|
 
 - FROM       : inicializa o build de uma imagem a partir de uma imagem base
 - RUN        : executa um comando
@@ -206,4 +217,8 @@ Tecnologias:
 - Grafana
 - ArgoCD
 
-
+Links:
+- https://excalidraw.com/
+- https://dbeaver.io/
+- http:\\hub.docker.com 
+- https://nodejs.org/en
