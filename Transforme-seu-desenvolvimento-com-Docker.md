@@ -1,4 +1,4 @@
-Assuntos
+Assuntos:
 - DevOps
 - CI/CD
 - Docker
@@ -14,7 +14,7 @@ Assuntos
 - ArgoCD
 - GitOps
 
-Tecnologias
+Tecnologias:
 - Docker
 - Kubernetes
 - K3D
@@ -24,12 +24,10 @@ Tecnologias
 - Grafana
 - ArgoCD
 
-------------------------------------------------------------------------------------------------------------------------
 
-Docker
+# Docker
 
-
-*** CONTAINER
+## CONTAINER
 
 > docker container run hello-world
 > docker container run --name meucontainer hello-world
@@ -65,7 +63,7 @@ https://dbeaver.io/
 > docker container rm -f 90a0e06f8414 
 
 
-*** IMAGE
+## IMAGE
 
 https://github.com/KubeDev/conversao-temperatura
 fork
