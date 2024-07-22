@@ -1,45 +1,61 @@
 
 # Docker
 
-## CONTAINER
+## Container
 
 ```
 docker container run hello-world
-docker container run --name meucontainer hello-world
+```
 
+```
+docker container run --name meucontainer hello-world
+```
+
+```
 docker container ls -a
 CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
 803bfc054a05   hello-world   "/hello"   12 seconds ago   Exited (0) 11 seconds ago             meucontainer
 5035b375ea88   hello-world   "/hello"   3 minutes ago    Exited (0) 3 minutes ago              distracted_beaver
+```
 
+```
 container rm 5035b375ea88
 ccontainer rm meucontainer
 docker container ls -a
 CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
+```
 
+```
 docker container run --rm hello-world
 docker container ls -a
 CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
 ```
 
-http:\\hub.docker.com > postgres
-> docker container run -e POSTGRES_PASSWORD=newspwd -e POSTGRES_USER=newsuser -e POSTGRES_DB=newsdb -d -p 5432:5432 postgres
-> docker container ls
+### PostgreSQL
+
+http:\\hub.docker.com 
+
+```
+docker container run -e POSTGRES_PASSWORD=newspwd -e POSTGRES_USER=newsuser -e POSTGRES_DB=newsdb -d -p 5432:5432 postgres
+docker container ls
 CONTAINER ID   IMAGE      COMMAND                  CREATED          STATUS          PORTS                    NAMES
 90a0e06f8414   postgres   "docker-entrypoint.s…"   12 seconds ago   Up 11 seconds   0.0.0.0:5432->5432/tcp   cool_lehmann
 
-> docker container exec -it f5977f96b16a /bin/bash
+docker container exec -it f5977f96b16a /bin/bash
+```
 
 https://excalidraw.com/
 https://dbeaver.io/
 
-> docker container stop 90a0e06f8414 
-> docker container rm 90a0e06f8414 
+```
+docker container stop 90a0e06f8414 
+docker container rm 90a0e06f8414 
 
-> docker container rm -f 90a0e06f8414 
+docker container rm -f 90a0e06f8414 
+```
 
 
-## IMAGE
+## Imagem
 
 https://github.com/KubeDev/conversao-temperatura
 fork
