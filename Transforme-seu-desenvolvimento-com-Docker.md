@@ -4,30 +4,30 @@
 ## Container
 
 ```
-docker container run hello-world
+> docker container run hello-world
 ```
 
 ```
-docker container run --name meucontainer hello-world
+> docker container run --name meucontainer hello-world
 ```
 
 ```
-docker container ls -a
+> docker container ls -a
 CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
 803bfc054a05   hello-world   "/hello"   12 seconds ago   Exited (0) 11 seconds ago             meucontainer
 5035b375ea88   hello-world   "/hello"   3 minutes ago    Exited (0) 3 minutes ago              distracted_beaver
 ```
 
 ```
-container rm 5035b375ea88
-ccontainer rm meucontainer
-docker container ls -a
+> container rm 5035b375ea88
+> container rm meucontainer
+> docker container ls -a
 CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
 ```
 
 ```
-docker container run --rm hello-world
-docker container ls -a
+> docker container run --rm hello-world
+> docker container ls -a
 CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
 ```
 
@@ -36,20 +36,20 @@ CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                 
 http:\\hub.docker.com 
 
 ```
-docker container run -e POSTGRES_PASSWORD=newspwd -e POSTGRES_USER=newsuser -e POSTGRES_DB=newsdb -d -p 5432:5432 postgres
-docker container ls
+> docker container run -e POSTGRES_PASSWORD=newspwd -e POSTGRES_USER=newsuser -e POSTGRES_DB=newsdb -d -p 5432:5432 postgres
+> docker container ls
 CONTAINER ID   IMAGE      COMMAND                  CREATED          STATUS          PORTS                    NAMES
 90a0e06f8414   postgres   "docker-entrypoint.s…"   12 seconds ago   Up 11 seconds   0.0.0.0:5432->5432/tcp   cool_lehmann
 
-docker container exec -it f5977f96b16a /bin/bash
+> docker container exec -it f5977f96b16a /bin/bash
 ```
 
 
 ```
-docker container stop 90a0e06f8414 
-docker container rm 90a0e06f8414 
+> docker container stop 90a0e06f8414 
+> docker container rm 90a0e06f8414 
 
-docker container rm -f 90a0e06f8414 
+> docker container rm -f 90a0e06f8414 
 ```
 
 
@@ -62,19 +62,19 @@ fork
 https://github.com/marcelobarbieri/conversao-temperatura
 
 ```
-git clone https://github.com/marcelobarbieri/conversao-temperatura.git
+> git clone https://github.com/marcelobarbieri/conversao-temperatura.git
 ```
 
 Node.js (https://nodejs.org/en)
 
 ```
-node --version
+> node --version
 20.15.1
 ```
 
 ```
-cd /src
-npm install
+> cd /src
+> npm install
 added 153 packages, and audited 154 packages in 2s
 
 27 packages are looking for funding
@@ -94,7 +94,7 @@ npm notice
 ```
 
 ```
-node server.js
+> node server.js
 Servidor rodando na porta 8080
 ```
 
@@ -128,8 +128,8 @@ EXPOSE 8080
 |WORKDIR    | define o seu diretório corrente                                                              |
 
 ```
-cd src/
-docker build -t conversao-temperatura .
+> cd src/
+> docker build -t conversao-temperatura .
 [+] Building 29.6s (10/10) FINISHED                                                                docker:desktop-linux
  => [internal] load build definition from Dockerfile                                                               0.1s
  => => transferring dockerfile: 148B                                                                               0.0s
@@ -176,14 +176,14 @@ What's next:
 
 
 ```
-docker image ls
+> docker image ls
 REPOSITORY              TAG         IMAGE ID       CREATED          SIZE
 conversao-temperatura   latest      1f86dc2e3339   43 seconds ago   1.16GB
 ```
 
 ```
-docker image prune
-docker container run -d -p 8080:8080 conversao-temperatura
+> docker image prune
+> docker container run -d -p 8080:8080 conversao-temperatura
 Servidor rodando na porta 8080
 ```
 
@@ -194,6 +194,176 @@ http://localhost:8080/
 CONTAINER ID   IMAGE                   COMMAND                  CREATED              STATUS              PORTS                    NAMES
 12f7fd460656   conversao-temperatura   "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:8080->8080/tcp   peaceful_williamson
 ```
+
+## Docker Registry
+
+https://hub.docker.com/
+
+```
+> docker image ls
+REPOSITORY              TAG         IMAGE ID       CREATED         SIZE
+conversao-temperatura   latest      1f86dc2e3339   2 hours ago     1.16GB
+```
+
+- namespace/repository:tag
+- marcelodpbarbieri/conversao-temperatura:v1
+
+```
+> docker tag conversao-temperatura marcelodpbarbieri/conversao-temperatura:v1
+> docker image ls
+REPOSITORY                                TAG         IMAGE ID       CREATED         SIZE
+conversao-temperatura                     latest      1f86dc2e3339   2 hours ago     1.16GB
+marcelodpbarbieri/conversao-temperatura   v1          1f86dc2e3339   2 hours ago     1.16GB
+```
+
+```
+> docker login
+Log in with your Docker ID or email address to push and pull images from Docker Hub. If you don't have a Docker ID, head over to https://hub.docker.com/ to create one.
+You can log in with your password or a Personal Access Token (PAT). Using a limited-scope PAT grants better security and is required for organizations using SSO. Learn more at https://docs.docker.com/go/access-tokens/
+
+Username: marcelodpbarbieri
+Password:
+
+Login Succeeded
+```
+
+```
+> docker logout
+```
+
+```
+> docker push marcelodpbarbieri/conversao-temperatura:v1
+The push refers to repository [docker.io/marcelodpbarbieri/conversao-temperatura]
+d9573d9dfb6f: Pushed
+4b4eda9d3cdf: Pushed
+b5643a20c41a: Pushed
+61a148cc672d: Pushed
+eb8960559c06: Mounted from library/node
+a2b73783c993: Mounted from library/node
+afdc25fcf5b7: Mounted from library/node
+fade3b0815f2: Mounted from library/node
+b11bb163e263: Mounted from library/node
+b779a72428fa: Mounted from library/node
+8ada682d3780: Mounted from library/node
+15bb10f9bb3a: Mounted from library/node
+v1: digest: sha256:7c4e5b5cb92d6a76c03b912edab9159ae1e9d231acafeb6f65e3e8eadce52aa4 size: 2842
+```
+
+```
+> docker tag marcelodpbarbieri/conversao-temperatura:v1 docker tag marcelodpbarbieri/conversao-temperatura:latest
+> docker tag marcelodpbarbieri/conversao-temperatura:v1 docker tag marcelodpbarbieri/conversao-temperatura
+```
+
+```
+> docker push marcelodpbarbieri/conversao-temperatura
+The push refers to repository [docker.io/marcelodpbarbieri/conversao-temperatura]
+d9573d9dfb6f: Layer already exists
+4b4eda9d3cdf: Layer already exists
+b5643a20c41a: Layer already exists
+61a148cc672d: Layer already exists
+eb8960559c06: Layer already exists
+a2b73783c993: Layer already exists
+afdc25fcf5b7: Layer already exists
+fade3b0815f2: Layer already exists
+b11bb163e263: Layer already exists
+b779a72428fa: Layer already exists
+8ada682d3780: Layer already exists
+15bb10f9bb3a: Layer already exists
+latest: digest: sha256:7c4e5b5cb92d6a76c03b912edab9159ae1e9d231acafeb6f65e3e8eadce52aa4 size: 2842
+```
+
+```
+> node --version
+v20.15.1
+```
+
+Dockerfile:
+```
+FROM node:20.15.1
+...
+```
+
+Create New File (src/.dockerignore):
+
+```
+node_modules/
+```
+
+```
+> docker build -t marcelodpbarbieri/conversao-temperatura:v1 --push .
+[+] Building 32.1s (12/12) FINISHED                                                                                                  docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                                                                 0.0s
+ => => transferring dockerfile: 158B                                                                                                                 0.0s
+ => [internal] load metadata for docker.io/library/node:20.15.1                                                                                      3.5s
+ => [auth] library/node:pull token for registry-1.docker.io                                                                                          0.0s
+ => [internal] load .dockerignore                                                                                                                    0.0s
+ => => transferring context: 55B                                                                                                                     0.0s
+ => [1/5] FROM docker.io/library/node:20.15.1@sha256:786005cf39792f7046bcd66491056c26d2dbcc669c072d1a1e4ef4fcdddd26eb                                4.9s
+ => => resolve docker.io/library/node:20.15.1@sha256:786005cf39792f7046bcd66491056c26d2dbcc669c072d1a1e4ef4fcdddd26eb                                0.0s
+ => => sha256:61accb8c79fc9a7c9d03888942c5e260e0370e7e85b0350ab59301d0b35d2712 3.32kB / 3.32kB                                                       0.3s
+ => => sha256:711b977faa4ed044e3e66a6a90c0e44d7e573737138855d1f2a0b7e0b017f706 1.25MB / 1.25MB                                                       1.0s
+ => => sha256:f51887373605112f7af9bd352026c188b68ad9c4569e77fbc83fee65ddbe7212 48.02MB / 48.02MB                                                     2.4s
+ => => sha256:786005cf39792f7046bcd66491056c26d2dbcc669c072d1a1e4ef4fcdddd26eb 6.41kB / 6.41kB                                                       0.0s
+ => => sha256:46925b1ff6cc1e7948873eaf83d54167d9ec3d3ed63a80a7f4d0cb9f390e8b8c 2.49kB / 2.49kB                                                       0.0s
+ => => sha256:f5e5f14fc86ef5fd321fc13231fb6b20beccd189476b78c0d456bb0c8ad6ae72 6.60kB / 6.60kB                                                       0.0s
+ => => extracting sha256:61accb8c79fc9a7c9d03888942c5e260e0370e7e85b0350ab59301d0b35d2712                                                            0.0s
+ => => sha256:322f1716fc6a07aa0437fb563d7646957526544948090aad0db9f8e74e962211 443B / 443B                                                           0.7s
+ => => extracting sha256:f51887373605112f7af9bd352026c188b68ad9c4569e77fbc83fee65ddbe7212                                                            2.1s
+ => => extracting sha256:711b977faa4ed044e3e66a6a90c0e44d7e573737138855d1f2a0b7e0b017f706                                                            0.0s
+ => => extracting sha256:322f1716fc6a07aa0437fb563d7646957526544948090aad0db9f8e74e962211                                                            0.0s
+ => [internal] load build context                                                                                                                    0.1s
+ => => transferring context: 560B                                                                                                                    0.1s
+ => [2/5] WORKDIR /app                                                                                                                               0.2s
+ => [3/5] COPY package*.json .                                                                                                                       0.0s
+ => [4/5] RUN npm install                                                                                                                            2.7s
+ => [5/5] COPY . .                                                                                                                                   0.0s
+ => exporting to image                                                                                                                               0.2s
+ => => exporting layers                                                                                                                              0.2s
+ => => writing image sha256:4a405cea9df3b222d92e97d314f1d9ef181a4ff4a4c4f9572e67608f57bb0fc3                                                         0.0s
+ => => naming to docker.io/marcelodpbarbieri/conversao-temperatura:v1                                                                                0.0s
+ => pushing marcelodpbarbieri/conversao-temperatura:v1 with docker                                                                                  17.8s
+ => => pushing layer 7d54eacd11a6                                                                                                                    7.5s
+ => => pushing layer 754d343ae5a2                                                                                                                   12.8s
+ => => pushing layer 316f5c02a9bb                                                                                                                    3.6s
+ => => pushing layer 09ad21ccdd4f                                                                                                                    6.2s
+ => => pushing layer 053e37f7b8b4                                                                                                                   17.1s
+ => => pushing layer 82947eb58aa1                                                                                                                   17.1s
+ => => pushing layer 9946fa088864                                                                                                                   17.1s
+ => => pushing layer 838d941bd7ea                                                                                                                   17.1s
+ => => pushing layer b11bb163e263                                                                                                                   17.1s
+ => => pushing layer b779a72428fa                                                                                                                   17.1s
+ => => pushing layer 8ada682d3780                                                                                                                   17.1s
+ => => pushing layer 15bb10f9bb3a                                                                                                                   17.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/mw7jwcdi78fd17utkdeylgck5
+```
+
+```
+> docker tag marcelodpbarbieri/conversao-temperatura:v1 marcelodpbarbieri/conversao-temperatura
+> docker push marcelodpbarbieri/conversao-temperatura
+Using default tag: latest
+The push refers to repository [docker.io/marcelodpbarbieri/conversao-temperatura]
+7d54eacd11a6: Layer already exists
+754d343ae5a2: Layer already exists
+316f5c02a9bb: Layer already exists
+09ad21ccdd4f: Layer already exists
+053e37f7b8b4: Layer already exists
+82947eb58aa1: Layer already exists
+9946fa088864: Layer already exists
+838d941bd7ea: Layer already exists
+b11bb163e263: Layer already exists
+b779a72428fa: Layer already exists
+8ada682d3780: Layer already exists
+15bb10f9bb3a: Layer already exists
+latest: digest: sha256:e476dd116ce97e53ad47fdbcf33fa9804e7ee0449f91aa049e63e040f8aac186 size: 2840
+```
+
+```
+> docker container run -d -p 8080:8080 marcelodpbarbieri/conversao-temperatura:v1
+1c418605d9a7af72990029b99719002208adac2cedca2a87aa27971e236a04c9
+```
+
+http://localhost:8080
 
 ---
 
