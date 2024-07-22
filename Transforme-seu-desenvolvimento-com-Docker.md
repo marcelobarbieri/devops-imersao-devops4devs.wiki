@@ -1,29 +1,3 @@
-Assuntos:
-- DevOps
-- CI/CD
-- Docker
-- Docker Hub
-- Kubernetes K3D
-- C#
-- .NET
-- Git
-- GitHub
-- GitHub Actions
-- Prometheus
-- Grafana
-- ArgoCD
-- GitOps
-
-Tecnologias:
-- Docker
-- Kubernetes
-- K3D
-- Cloud AWS
-- GitHub Actions
-- Prometheus
-- Grafana
-- ArgoCD
-
 
 # Docker
 
@@ -186,6 +160,32 @@ http://localhost:8080/
 CONTAINER ID   IMAGE                   COMMAND                  CREATED              STATUS              PORTS                    NAMES
 12f7fd460656   conversao-temperatura   "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:8080->8080/tcp   peaceful_williamson
 
+---
 
+Assuntos:
+- DevOps
+- CI/CD
+- Docker
+- Docker Hub
+- Kubernetes K3D
+- C#
+- .NET
+- Git
+- GitHub
+- GitHub Actions
+- Prometheus
+- Grafana
+- ArgoCD
+- GitOps
+
+Tecnologias:
+- Docker
+- Kubernetes
+- K3D
+- Cloud AWS
+- GitHub Actions
+- Prometheus
+- Grafana
+- ArgoCD
 
 
