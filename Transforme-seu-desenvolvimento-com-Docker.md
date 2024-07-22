@@ -383,6 +383,13 @@ Assuntos:
 - ArgoCD
 - GitOps
 
+Links:
+- https://dbeaver.io/
+- https://excalidraw.com/
+- https://hub.docker.com 
+- https://nodejs.org/en
+
+
 Tecnologias:
 - Docker
 - Kubernetes
@@ -393,8 +400,3 @@ Tecnologias:
 - Grafana
 - ArgoCD
 
-Links:
-- https://excalidraw.com/
-- https://dbeaver.io/
-- http:\\hub.docker.com 
-- https://nodejs.org/en
