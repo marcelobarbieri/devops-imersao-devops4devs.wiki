@@ -127,8 +127,9 @@ EXPOSE 8080
 |VOLUME     | define volumes que devem ser definidos                                                       |
 |WORKDIR    | define o seu diretório corrente                                                              |
 
-> cd src/
-> docker build -t conversao-temperatura .
+```
+cd src/
+docker build -t conversao-temperatura .
 [+] Building 29.6s (10/10) FINISHED                                                                docker:desktop-linux
  => [internal] load build definition from Dockerfile                                                               0.1s
  => => transferring dockerfile: 148B                                                                               0.0s
@@ -171,22 +172,28 @@ View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux
 
 What's next:
     View a summary of image vulnerabilities and recommendations → docker scout quickview
+```
 
 
-> docker image ls
+```
+docker image ls
 REPOSITORY              TAG         IMAGE ID       CREATED          SIZE
 conversao-temperatura   latest      1f86dc2e3339   43 seconds ago   1.16GB
+```
 
-
-> docker image prune
-> docker container run -d -p 8080:8080 conversao-temperatura
+```
+docker image prune
+docker container run -d -p 8080:8080 conversao-temperatura
 Servidor rodando na porta 8080
+```
 
 http://localhost:8080/
 
+```
 > docker container ls
 CONTAINER ID   IMAGE                   COMMAND                  CREATED              STATUS              PORTS                    NAMES
 12f7fd460656   conversao-temperatura   "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:8080->8080/tcp   peaceful_williamson
+```
 
 ---
 
