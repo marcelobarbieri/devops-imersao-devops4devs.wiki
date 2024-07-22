@@ -112,21 +112,20 @@ CMD ["node","server.js"]
 EXPOSE 8080
 ```
 
-|COMANDOS|Descrição|
-|:---|:---|
-
-- FROM       : inicializa o build de uma imagem a partir de uma imagem base
-- RUN        : executa um comando
-- LABEL      : adiciona metadados a imagem
-- CMD        : define o comando e/ou os parâmetros padrão
-- EXPOSE     : define que o container precisa expor a porta em questão
-- ARG        : define um argumento para ser usado no processo de construção
-- ENV        : define variáveis de ambiente
-- ADD        : copia arquivos ou diretórios ou arquivos remotos e adiciona ao sistema de arquivos da imagem
-- COPY       : copia arquivos ou diretórios e adiciona ao sistema de arquivos da imagem
-- ENTRYPOINT : ajuda você a configurar um container que pode ser executado como um executável
-- VOLUME     : define volumes que devem ser definidos
-- WORKDIR    : define o seu diretório corrente
+|COMANDOS   |Descrição                                                                                     |
+|:---       |:---                                                                                          |
+|FROM       | inicializa o build de uma imagem a partir de uma imagem base                                 |
+|RUN        | executa um comando                                                                           |
+|LABEL      | adiciona metadados a imagem                                                                  |
+|CMD        | define o comando e/ou os parâmetros padrão                                                   |
+|EXPOSE     | define que o container precisa expor a porta em questão                                      |
+|ARG        | define um argumento para ser usado no processo de construção                                 |
+|ENV        | define variáveis de ambiente                                                                 |
+|ADD        | copia arquivos ou diretórios ou arquivos remotos e adiciona ao sistema de arquivos da imagem |
+|COPY       | copia arquivos ou diretórios e adiciona ao sistema de arquivos da imagem                     |
+|ENTRYPOINT | ajuda você a configurar um container que pode ser executado como um executável               |
+|VOLUME     | define volumes que devem ser definidos                                                       |
+|WORKDIR    | define o seu diretório corrente                                                              |
 
 > cd src/
 > docker build -t conversao-temperatura .
