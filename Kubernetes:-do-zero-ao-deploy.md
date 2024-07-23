@@ -1,0 +1,1 @@
+Kubernetes: do zero ao deploy
