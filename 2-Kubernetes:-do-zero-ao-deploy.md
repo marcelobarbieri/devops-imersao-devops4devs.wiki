@@ -913,3 +913,142 @@ Deployment.yaml:
 image: marcelodpbarbieri/review-filmes:v2
 ...
 ```
+
+```
+> kubectl apply -f .\k8s\deployment.yaml && kubectl get replicaset,pods --watch
+deployment.apps/postgre unchanged
+service/postgre unchanged
+deployment.apps/reviewfilmes unchanged
+service/reviewfilmes unchanged
+NAME                      DESIRED   CURRENT   READY   AGE
+postgre-6f5df599bf        1         1         1       66m
+reviewfilmes-57d46874db   10        10        10      2m38s
+reviewfilmes-9fbcd7745    0         0         0       35m
+NAME                            READY   STATUS    RESTARTS   AGE
+postgre-6f5df599bf-jlmpx        1/1     Running   0          66m
+reviewfilmes-57d46874db-5fv5b   1/1     Running   0          2m20s
+reviewfilmes-57d46874db-9zppc   1/1     Running   0          2m39s
+reviewfilmes-57d46874db-ctzlz   1/1     Running   0          2m24s
+reviewfilmes-57d46874db-fnh6x   1/1     Running   0          2m39s
+reviewfilmes-57d46874db-jb6tk   1/1     Running   0          2m39s
+reviewfilmes-57d46874db-jhdmw   1/1     Running   0          2m21s
+reviewfilmes-57d46874db-psx4d   1/1     Running   0          2m39s
+reviewfilmes-57d46874db-tvdzg   1/1     Running   0          2m22s
+reviewfilmes-57d46874db-v695p   1/1     Running   0          2m25s
+reviewfilmes-57d46874db-zxwwn   1/1     Running   0          2m39s
+```
+
+http://localhost:30000/
+
+- REVIEW DE VÍDEOS V2
+
+> Extensão do Navegador: AutoRefresh Plus
+
+# Rollback
+
+```
+> kubectl rollout history deployment reviewfilmes
+deployment.apps/reviewfilmes
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+
+> kubectl rollout undo deployment reviewfilmes ; kubectl get pods --watch
+deployment.apps/reviewfilmes rolled back
+```
+
+```
+> kubectl rollout undo deployment reviewfilmes ; kubectl get pods --watch
+deployment.apps/reviewfilmes rolled back
+NAME                            READY   STATUS              RESTARTS   AGE
+postgre-6f5df599bf-jlmpx        1/1     Running             0          74m
+reviewfilmes-57d46874db-599v5   1/1     Running             0          92s
+reviewfilmes-57d46874db-7th9p   1/1     Running             0          91s
+reviewfilmes-57d46874db-8vlkn   1/1     Terminating         0          91s
+reviewfilmes-57d46874db-94dwt   1/1     Running             0          94s
+reviewfilmes-57d46874db-lc7fl   1/1     Running             0          94s
+reviewfilmes-57d46874db-p9nh7   1/1     Running             0          91s
+reviewfilmes-57d46874db-pzwb4   1/1     Running             0          94s
+reviewfilmes-57d46874db-tbl8t   1/1     Running             0          90s
+reviewfilmes-57d46874db-vv7zq   1/1     Running             0          94s
+reviewfilmes-57d46874db-xnwwd   1/1     Terminating         0          94s
+reviewfilmes-9fbcd7745-66d2j    0/1     ContainerCreating   0          0s
+reviewfilmes-9fbcd7745-dvjc6    0/1     ContainerCreating   0          1s
+reviewfilmes-9fbcd7745-pdrvf    0/1     ContainerCreating   0          1s
+reviewfilmes-9fbcd7745-t866g    0/1     ContainerCreating   0          0s
+reviewfilmes-9fbcd7745-wzsvh    0/1     ContainerCreating   0          1s
+reviewfilmes-57d46874db-8vlkn   0/1     Terminating         0          91s
+reviewfilmes-57d46874db-xnwwd   0/1     Terminating         0          94s
+reviewfilmes-57d46874db-8vlkn   0/1     Terminating         0          91s
+reviewfilmes-57d46874db-8vlkn   0/1     Terminating         0          92s
+reviewfilmes-57d46874db-8vlkn   0/1     Terminating         0          92s
+reviewfilmes-57d46874db-xnwwd   0/1     Terminating         0          95s
+reviewfilmes-57d46874db-xnwwd   0/1     Terminating         0          95s
+reviewfilmes-57d46874db-xnwwd   0/1     Terminating         0          95s
+reviewfilmes-9fbcd7745-66d2j    1/1     Running             0          2s
+reviewfilmes-9fbcd7745-dvjc6    1/1     Running             0          3s
+reviewfilmes-9fbcd7745-wzsvh    1/1     Running             0          3s
+reviewfilmes-9fbcd7745-t866g    1/1     Running             0          2s
+reviewfilmes-57d46874db-pzwb4   1/1     Terminating         0          96s
+reviewfilmes-9fbcd7745-2gkfx    0/1     Pending             0          0s
+reviewfilmes-9fbcd7745-pdrvf    1/1     Running             0          3s
+reviewfilmes-9fbcd7745-2gkfx    0/1     Pending             0          0s
+reviewfilmes-9fbcd7745-2gkfx    0/1     ContainerCreating   0          0s
+reviewfilmes-57d46874db-7th9p   1/1     Terminating         0          94s
+reviewfilmes-57d46874db-599v5   1/1     Terminating         0          95s
+reviewfilmes-57d46874db-vv7zq   1/1     Terminating         0          97s
+reviewfilmes-9fbcd7745-vb9b5    0/1     Pending             0          0s
+reviewfilmes-9fbcd7745-vb9b5    0/1     Pending             0          0s
+reviewfilmes-9fbcd7745-lmnd7    0/1     Pending             0          0s
+reviewfilmes-9fbcd7745-wm9gk    0/1     Pending             0          0s
+reviewfilmes-9fbcd7745-wm9gk    0/1     Pending             0          0s
+reviewfilmes-9fbcd7745-lmnd7    0/1     Pending             0          0s
+reviewfilmes-9fbcd7745-vb9b5    0/1     ContainerCreating   0          0s
+reviewfilmes-9fbcd7745-lmnd7    0/1     ContainerCreating   0          1s
+reviewfilmes-9fbcd7745-wm9gk    0/1     ContainerCreating   0          1s
+reviewfilmes-9fbcd7745-dg5nm    0/1     Pending             0          0s
+reviewfilmes-57d46874db-p9nh7   1/1     Terminating         0          95s
+reviewfilmes-9fbcd7745-dg5nm    0/1     Pending             0          0s
+reviewfilmes-9fbcd7745-dg5nm    0/1     ContainerCreating   0          1s
+reviewfilmes-9fbcd7745-2gkfx    1/1     Running             0          3s
+reviewfilmes-57d46874db-7th9p   0/1     Terminating         0          96s
+reviewfilmes-57d46874db-pzwb4   0/1     Terminating         0          99s
+reviewfilmes-57d46874db-lc7fl   1/1     Terminating         0          99s
+reviewfilmes-57d46874db-vv7zq   0/1     Terminating         0          99s
+reviewfilmes-57d46874db-pzwb4   0/1     Terminating         0          100s
+reviewfilmes-57d46874db-599v5   0/1     Terminating         0          98s
+reviewfilmes-57d46874db-pzwb4   0/1     Terminating         0          100s
+reviewfilmes-57d46874db-pzwb4   0/1     Terminating         0          100s
+reviewfilmes-57d46874db-7th9p   0/1     Terminating         0          97s
+reviewfilmes-57d46874db-p9nh7   0/1     Terminating         0          98s
+reviewfilmes-57d46874db-vv7zq   0/1     Terminating         0          101s
+reviewfilmes-57d46874db-p9nh7   0/1     Terminating         0          98s
+reviewfilmes-57d46874db-p9nh7   0/1     Terminating         0          98s
+reviewfilmes-57d46874db-p9nh7   0/1     Terminating         0          98s
+reviewfilmes-57d46874db-7th9p   0/1     Terminating         0          98s
+reviewfilmes-57d46874db-7th9p   0/1     Terminating         0          98s
+reviewfilmes-57d46874db-599v5   0/1     Terminating         0          100s
+reviewfilmes-9fbcd7745-vb9b5    1/1     Running             0          5s
+reviewfilmes-57d46874db-vv7zq   0/1     Terminating         0          102s
+reviewfilmes-9fbcd7745-dg5nm    1/1     Running             0          4s
+reviewfilmes-57d46874db-vv7zq   0/1     Terminating         0          102s
+reviewfilmes-9fbcd7745-lmnd7    1/1     Running             0          5s
+reviewfilmes-57d46874db-tbl8t   1/1     Terminating         0          98s
+reviewfilmes-57d46874db-599v5   0/1     Terminating         0          100s
+reviewfilmes-9fbcd7745-wm9gk    1/1     Running             0          6s
+reviewfilmes-57d46874db-599v5   0/1     Terminating         0          101s
+reviewfilmes-57d46874db-94dwt   1/1     Terminating         0          103s
+reviewfilmes-57d46874db-lc7fl   0/1     Terminating         0          103s
+reviewfilmes-57d46874db-lc7fl   0/1     Terminating         0          103s
+reviewfilmes-57d46874db-lc7fl   0/1     Terminating         0          104s
+reviewfilmes-57d46874db-lc7fl   0/1     Terminating         0          104s
+reviewfilmes-57d46874db-tbl8t   0/1     Terminating         0          101s
+reviewfilmes-57d46874db-tbl8t   0/1     Terminating         0          101s
+reviewfilmes-57d46874db-tbl8t   0/1     Terminating         0          101s
+reviewfilmes-57d46874db-tbl8t   0/1     Terminating         0          101s
+reviewfilmes-57d46874db-94dwt   0/1     Terminating         0          107s
+reviewfilmes-57d46874db-94dwt   0/1     Terminating         0          107s
+reviewfilmes-57d46874db-94dwt   0/1     Terminating         0          107s
+reviewfilmes-57d46874db-94dwt   0/1     Terminating         0          107s
+```
+
