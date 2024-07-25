@@ -65,83 +65,58 @@ jobs:
 .github/workflows/main.yml:
 
 ```yaml
-# Deploy do Postgre
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: postgre
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: postgre
-  template:
-    metadata:
-      labels:
-        app: postgre        
-    spec:
-      containers:
-        - name: postgre
-          image: postgres:13.15
-          env:
-            - name: POSTGRES_USER
-              value: reviewfilmes
-            - name: POSTGRES_PASSWORD
-              value: reviewfilmes123
-            - name: POSTGRES_DB
-              value: reviewfilmes
-          ports: 
-            - containerPort: 5432
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: postgre
-spec:
-  selector:
-    app: postgre
-  ports:
-    - port: 5432
----
-# Deploy da Aplicação Web
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: reviewfilmes
-spec:
-  replicas: 10
-  selector:
-    matchLabels:
-      app: reviewfilmes
-  template:
-    metadata:
-      labels:
-        app: reviewfilmes        
-    spec:
-      containers:
-        - name: reviewfilmes
-          image: marcelodpbarbieri/review-filmes:v1
-          env:
-            - name: ASPNETCORE_HTTP_PORTS
-              value: "8080"
-            - name: ConnectionStrings__DefaultConnection
-              value: "Host=postgre;Database=reviewfilmes;Username=reviewfilmes;Password=reviewfilmes123"
-          ports: 
-            - containerPort: 8080
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: reviewfilmes
-spec:
-  selector:
-    app: reviewfilmes
-  ports:
-    - port: 80
-      targetPort: 8080      
-      # nodePort: 30000
-  # type: NodePort
-  type: LoadBalancer
+name: CI-CD
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+  
+jobs:
+  CI:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código fonte
+        uses: actions/checkout@v4.1.7
 
+      - name: Login no Docker Hub
+        uses: docker/login-action@v3.3.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Construção da imagem Docker e envio para o Docker Hub
+        uses: docker/build-push-action@v6.5.0
+        with:
+          context: ./src
+          push: true
+          file: ./src/Review-Filmes.Web/Dockerfile
+          tags: |
+            marcelodpbarbieri/review-filmes:v${{ github.run_number }}
+            marcelodpbarbieri/review-filmes:latest
+
+  CD:
+    runs-on: ubuntu-latest
+    needs: [CI]
+    steps:
+      - name: Checkout do código fonte
+        uses: actions/checkout@v4.1.7
+
+      - name: Configuração das Credenciais AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Configuração do KubeConfig
+        run: aws eks update-kubeconfig --name clusterLab
+        
+      - name: Deploy da Aplicação
+        uses: Azure/k8s-deploy@v5.0.0
+        with:
+          manifests: |
+            ./k8s/deployment.yaml
+          images: |
+            marcelodpbarbieri/review-filmes:v${{ github.run_number }}          
 ```
 
